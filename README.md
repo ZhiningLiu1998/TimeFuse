@@ -23,12 +23,16 @@ Our implementation is based on the [thuml/Time-Series-Library](https://github.co
     ```
 2. **Prepare the datasets:**
    
-   Simply download https://drive.google.com/file/d/1H40tc6cO1lWVcU6WBJ0sg_jwOGh_XBDE/view?usp=sharing and put all files in the root directory of the project. The dataset should be in the `dataset/` directory.
-   We also provide some pretrained model checkpoints in the `checkpoints/` directory, and extracted meta-training data in the `meta_data/` directory. You can use them to quickly run the example notebook `run_timefuse.ipynb` with the default config without training the base models from scratch.
+   The datasets, pretrained checkpoints and meta-training data are not part of the repository. Download `TimeFuse Download.zip` (about 2.8 GB) from https://drive.google.com/file/d/1H40tc6cO1lWVcU6WBJ0sg_jwOGh_XBDE/view?usp=sharing, unzip it, and move the three folders inside `TimeFuse Download/` to the root directory of the project:
+   - `dataset/`: the datasets.
+   - `checkpoints/`: pretrained base model checkpoints.
+   - `meta_data/`: extracted meta-training data.
+
+   With `checkpoints/` and `meta_data/` in place, you can run the example notebook `run_timefuse_exp.ipynb` with the default config without training the base models from scratch.
 
 3. **Run an TimeFuse experiment:**
 
-    **We provide a step-by-step guide to run TimeFuse experiment in the `run_timefuse.ipynb` notebook, please check the notebook for more details.**
+    **We provide a step-by-step guide to run TimeFuse experiment in the `run_timefuse_exp.ipynb` notebook, please check the notebook for more details.**
 
     The general steps are:
     1. **Load experiment configs**: Load the default config from `run_config.json` or create your own config file.
@@ -46,14 +50,14 @@ Our implementation is based on the [thuml/Time-Series-Library](https://github.co
 
 - `args.py`, `load_configs.py`, `meta_feature.py`, `timefuse.py`: Core scripts for configuration, meta-feature extraction, and fusion logic.
 - `run.py`: Main entry point for running experiments.
-- `run_base_model_train.ipynb`: Example notebook for base model training.
+- `run_timefuse_exp.ipynb`: Example notebook for a full TimeFuse experiment, from base model training to fusion model evaluation.
 - `run_config.json`: Example configuration file.
 - `data_provider/`: Data loading and preprocessing utilities.
-- `dataset/`: Datasets for experiments.
+- `dataset/`: Datasets for experiments (from the download, not in the repository).
 - `exp/`: Experiment modules.
 - `layers/`: Model layers and components.
-- `meta_data/`: Meta-data for fusion.
+- `meta_data/`: Meta-data for fusion (from the download, or created by the notebook).
 - `models/`: Model definitions.
 - `scripts/`: Helper scripts.
 - `utils/`: Utility functions.
-- `checkpoints/`: Saved model checkpoints.
+- `checkpoints/`: Saved model checkpoints (from the download, or created by the notebook).
