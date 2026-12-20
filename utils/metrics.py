@@ -43,11 +43,14 @@ def MSPE(pred, true):
 
 
 def metric(pred, true, return_dict=False):
-    mae = MAE(pred, true)
-    mse = MSE(pred, true)
-    rmse = RMSE(pred, true)
-    mape = MAPE(pred, true)
-    mspe = MSPE(pred, true)
+    residual = true - pred
+    mae = np.mean(np.abs(residual))
+    mse = np.mean(residual ** 2)
+    rmse = np.sqrt(mse)
+    relative = residual / true
+    del residual
+    mape = np.mean(np.abs(relative))
+    mspe = np.mean(np.square(relative))
 
     if return_dict:
         return {
